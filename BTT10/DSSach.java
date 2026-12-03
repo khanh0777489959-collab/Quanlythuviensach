@@ -4,8 +4,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class DSSach {
-    private ArrayList<SachGiaoKhoa> dsSGK = new ArrayList<>();
-    private ArrayList<SachThamKhao> dsSTK = new ArrayList<>();
+    private ArrayList<Sach> dsSach = new ArrayList<>();
     private Scanner sc;
 
     public DSSach() {
@@ -19,32 +18,24 @@ public class DSSach {
     public void themMoi() {
         System.out.print("Chon loai sach (1: Sach Giao Khoa, 2: Sach Tham Khao): ");
         int loai = Integer.parseInt(sc.nextLine());
+        Sach s;
         if (loai == 1) {
-            SachGiaoKhoa sgk = new SachGiaoKhoa();
-            sgk.Nhap(sc);
-            dsSGK.add(sgk);
+            s = new SachGiaoKhoa();
         } else {
-            SachThamKhao stk = new SachThamKhao();
-            stk.Nhap(sc);
-            dsSTK.add(stk);
+            s = new SachThamKhao();
         }
+        s.Nhap(sc);
+        dsSach.add(s);
         System.out.println("Da them sach thanh cong!");
     }
 
     public void xoa() {
         System.out.print("Nhap ma sach can xoa: ");
         String ma = sc.nextLine();
-        for (int i = 0; i < dsSGK.size(); i++) {
-            if (dsSGK.get(i).kiemTraMa(ma)) {
-                dsSGK.remove(i);
-                System.out.println("Da xoa sach giao khoa co ma: " + ma);
-                return;
-            }
-        }
-        for (int i = 0; i < dsSTK.size(); i++) {
-            if (dsSTK.get(i).kiemTraMa(ma)) {
-                dsSTK.remove(i);
-                System.out.println("Da xoa sach tham khao co ma: " + ma);
+        for (int i = 0; i < dsSach.size(); i++) {
+            if (dsSach.get(i).kiemTraMa(ma)) {
+                dsSach.remove(i);
+                System.out.println("Da xoa sach co ma: " + ma);
                 return;
             }
         }
@@ -54,18 +45,10 @@ public class DSSach {
     public void capNhat() {
         System.out.print("Nhap ma sach can cap nhat: ");
         String ma = sc.nextLine();
-        for (SachGiaoKhoa sgk : dsSGK) {
-            if (sgk.kiemTraMa(ma)) {
+        for (Sach s : dsSach) {
+            if (s.kiemTraMa(ma)) {
                 System.out.println("Nhap thong tin moi:");
-                sgk.Nhap(sc);
-                System.out.println("Cap nhat thanh cong!");
-                return;
-            }
-        }
-        for (SachThamKhao stk : dsSTK) {
-            if (stk.kiemTraMa(ma)) {
-                System.out.println("Nhap thong tin moi:");
-                stk.Nhap(sc);
+                s.Nhap(sc);
                 System.out.println("Cap nhat thanh cong!");
                 return;
             }
@@ -75,12 +58,37 @@ public class DSSach {
 
     public void xuatDanhSach() {
         System.out.println("DANH SACH SACH GIAO KHOA:");
-        for (SachGiaoKhoa sgk : dsSGK) {
-            sgk.Xuat();
+        for (Sach s : dsSach) {
+            if (s instanceof SachGiaoKhoa) {
+                s.Xuat();
+            }
         }
         System.out.println("DANH SACH SACH THAM KHAO:");
-        for (SachThamKhao stk : dsSTK) {
-            stk.Xuat();
+        for (Sach s : dsSach) {
+            if (s instanceof SachThamKhao) {
+                s.Xuat();
+            }
         }
+    }
+
+    public void thongKeTheoLoai() {
+        int demSGK = 0;
+        double tongTienSGK = 0;
+        int demSTK = 0;
+        double tongTienSTK = 0;
+
+        for (Sach s : dsSach) {
+            if (s instanceof SachGiaoKhoa) {
+                demSGK++;
+                tongTienSGK += s.tinhThanhTien();
+            } else if (s instanceof SachThamKhao) {
+                demSTK++;
+                tongTienSTK += s.tinhThanhTien();
+            }
+        }
+
+        System.out.println("=== THONG KE THEO LOAI SACH ===");
+        System.out.println("Sach Giao Khoa - So dau sach: " + demSGK + " | Tong thanh tien: " + tongTienSGK);
+        System.out.println("Sach Tham Khao - So dau sach: " + demSTK + " | Tong thanh tien: " + tongTienSTK);
     }
 }
